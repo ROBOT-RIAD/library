@@ -2,8 +2,13 @@ import express,{Application , Request, Response} from 'express';
 import errorHandler from './app/middlewares/errorHandler';
 import bookRoutes from "./app/routes/book.routes"
 import borrowRoutes from "./app/routes/borrow.routes";
+import cors from 'cors';
 
 const app : Application = express();
+
+app.use(cors({
+    origin: ['http://localhost:5173' ,'https://library-theta-five.vercel.app']
+   }));
 app.use(express.json());
 
 app.use("/api", bookRoutes);

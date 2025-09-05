@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const Book_controller_1 = require("../controllers/Book.controller");
+const router = (0, express_1.Router)();
+router.post("/books", Book_controller_1.createBook);
+router.get("/books", Book_controller_1.getAllBooks);
+router.get("/books/:bookId", Book_controller_1.getBookById);
+router.put("/books/:bookId", Book_controller_1.updateBook);
+router.delete("/books/:bookId", Book_controller_1.deleteBook);
+exports.default = router;
